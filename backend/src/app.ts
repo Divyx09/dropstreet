@@ -17,7 +17,11 @@ const app = express();
 
 app.set("trust proxy", 1);
 
-app.use(helmet());
+const helmetFn =
+  typeof helmet === "function"
+    ? helmet
+    : (helmet as unknown as { default: () => express.RequestHandler }).default;
+app.use(helmetFn());
 
 app.use(
   cors({
