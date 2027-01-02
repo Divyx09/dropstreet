@@ -65,51 +65,62 @@ export function WaitlistSection({ upcomingDrop }: WaitlistSectionProps) {
   return (
     <section
       id="waitlist"
-      className="border-t border-[var(--border)] bg-[var(--surface)]"
+      className="w-full border-t border-[var(--ink)] bg-[var(--surface)]"
       aria-label="Upcoming Drop Early Access"
     >
-      <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-8 lg:py-24">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-2 border border-[var(--border)] bg-white px-3 py-1 font-mono text-[10px] tracking-[0.16em] uppercase text-[var(--ink)]">
-              <Bell className="h-3 w-3" />
-              {upcomingDrop.code} · Early Access Vault
-            </span>
-            <h2 className="mt-5 font-display text-3xl font-semibold tracking-[-0.03em] text-[var(--ink)] sm:text-5xl">
-              {upcomingDrop.name}
-            </h2>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-[var(--ink-muted)]">
-              {upcomingDrop.description}
-            </p>
+      <div className="mx-auto max-w-[1440px] sm:border-x sm:border-[var(--ink)]">
+        {/* Hairline index strip */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] bg-white px-4 py-2.5 font-mono text-[10px] tracking-[0.16em] uppercase text-[var(--ink-muted)] sm:px-6">
+          <span className="flex items-center gap-2.5">
+            <span className="font-semibold text-[var(--ink)]">[05]</span>
+            <Bell className="h-3 w-3 text-[var(--ink)]" />
+            {upcomingDrop.code} · Early Access Vault
+          </span>
+          <span className="tabular-nums text-[var(--ink)]">{count} REGISTERED</span>
+        </div>
 
-            <div className="mt-8 inline-flex items-center gap-6 border border-[var(--border)] bg-white px-5 py-3 font-mono tabular-nums">
-              <div>
-                <p className="text-[9px] tracking-[0.16em] uppercase text-[var(--ink-muted)]">
+        <div className="grid divide-y divide-[var(--ink)] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+          <div className="flex flex-col justify-between px-4 py-12 sm:px-6 lg:col-span-6 lg:py-16">
+            <div>
+              <p className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-[var(--signal)]">
+                NEXT RELEASE LOCK
+              </p>
+              <h2 className="mt-4 font-display text-4xl font-bold leading-[0.9] tracking-[-0.04em] uppercase text-[var(--ink)] sm:text-5xl lg:text-6xl">
+                {upcomingDrop.name}
+              </h2>
+              <p className="mt-5 max-w-lg text-sm leading-relaxed text-[var(--ink-muted)]">
+                {upcomingDrop.description}
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-2 divide-x divide-[var(--ink)] border border-[var(--ink)] bg-white font-mono tabular-nums">
+              <div className="px-4 py-4">
+                <p className="text-[9px] tracking-[0.18em] uppercase text-[var(--ink-muted)]">
                   Next Unlock
                 </p>
-                <p className="mt-0.5 text-lg font-semibold text-[var(--ink)]">
-                  {parts.days}d {parts.hours}h {parts.minutes}m {parts.seconds}s
+                <p className="mt-1 text-lg font-bold text-[var(--ink)]">
+                  {parts.days}d {parts.hours}h {parts.minutes}m{" "}
+                  <span className="text-[var(--signal)]">{parts.seconds}s</span>
                 </p>
               </div>
-              <div className="h-8 w-px bg-[var(--border)]" />
-              <div>
-                <p className="text-[9px] tracking-[0.16em] uppercase text-[var(--ink-muted)]">
+              <div className="px-4 py-4">
+                <p className="text-[9px] tracking-[0.18em] uppercase text-[var(--ink-muted)]">
                   Registered
                 </p>
-                <p className="mt-0.5 text-lg font-semibold text-[var(--ink)]">{count}</p>
+                <p className="mt-1 text-lg font-bold text-[var(--ink)]">{count}</p>
               </div>
             </div>
           </div>
 
-          <div className="border border-[var(--border)] bg-white p-6 sm:p-8 lg:col-span-6">
+          <div className="bg-white px-4 py-12 sm:px-6 lg:col-span-6 lg:py-16">
             <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-[var(--ink-muted)]">
               Private Password Link · 30 Min Early Access
             </p>
-            <h3 className="mt-2 font-display text-xl font-semibold text-[var(--ink)]">
+            <h3 className="mt-2 font-display text-2xl font-bold tracking-[-0.03em] uppercase text-[var(--ink)]">
               Reserve Your Drop Alert
             </h3>
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <form onSubmit={handleSubmit} className="mt-8 space-y-5">
               <div className="grid gap-3 sm:grid-cols-2">
                 <input
                   required
@@ -117,31 +128,31 @@ export function WaitlistSection({ upcomingDrop }: WaitlistSectionProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@domain.com *"
-                  className="h-11 border border-[var(--border)] px-3.5 text-sm focus:border-[var(--ink)] focus:outline-none"
+                  className="h-11 rounded-none border border-[var(--ink)] bg-white px-3.5 text-sm placeholder:text-neutral-400 focus:border-[var(--signal)] focus:outline-none"
                 />
                 <input
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="WhatsApp / SMS (optional)"
-                  className="h-11 border border-[var(--border)] px-3.5 text-sm focus:border-[var(--ink)] focus:outline-none"
+                  className="h-11 rounded-none border border-[var(--ink)] bg-white px-3.5 text-sm placeholder:text-neutral-400 focus:border-[var(--signal)] focus:outline-none"
                 />
               </div>
 
               <div>
-                <p className="mb-2 font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--ink-muted)]">
+                <p className="mb-2 font-mono text-[10px] font-semibold tracking-[0.16em] uppercase text-[var(--ink-muted)]">
                   Preferred Size
                 </p>
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-4 divide-x divide-[var(--ink)] border border-[var(--ink)]">
                   {(["S", "M", "L", "XL"] as const).map((sz) => (
                     <button
                       key={sz}
                       type="button"
                       onClick={() => setPreferredSize(sz)}
-                      className={`cursor-pointer border py-2 font-mono text-xs ${
+                      className={`cursor-pointer py-2.5 font-mono text-xs font-semibold transition-colors ${
                         preferredSize === sz
-                          ? "border-[var(--ink)] bg-[var(--ink)] text-white"
-                          : "border-[var(--border)] text-[var(--ink-muted)]"
+                          ? "bg-[var(--ink)] text-white"
+                          : "bg-white text-[var(--ink-muted)] hover:bg-[var(--bg)] hover:text-[var(--ink)]"
                       }`}
                     >
                       {sz}
@@ -153,14 +164,14 @@ export function WaitlistSection({ upcomingDrop }: WaitlistSectionProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex w-full cursor-pointer items-center justify-center gap-2 bg-[var(--ink)] py-3.5 font-mono text-[11px] font-medium tracking-[0.16em] uppercase text-white transition-colors hover:bg-neutral-800 disabled:opacity-50"
+                className="group flex w-full cursor-pointer items-center justify-center gap-2.5 border border-[var(--ink)] bg-[var(--ink)] py-4 font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-white transition-colors hover:border-[var(--signal)] hover:bg-[var(--signal)] disabled:opacity-50"
               >
                 <span>{submitting ? "Registering..." : "Lock Early Access"}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
               </button>
 
               {statusMessage && (
-                <p className="border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 font-mono text-[11px] text-emerald-800">
+                <p className="border border-emerald-700 bg-emerald-50 px-3.5 py-2.5 font-mono text-[11px] text-emerald-900">
                   {statusMessage}
                 </p>
               )}

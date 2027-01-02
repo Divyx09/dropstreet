@@ -7,6 +7,7 @@
   --ink: #0a0a0a;
   --ink-muted: #575752;
   --border: #e2e2dc;
+  --border-strong: #0a0a0a;
   --signal: #e83b17;
 }
 
@@ -17,6 +18,7 @@
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-border-hairline: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-signal: var(--signal);
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -35,6 +37,51 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01" on, "cv02" on;
+}
+
+::selection {
+  background-color: var(--signal);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Subtle Swiss architectural drafting grid for hero poster backdrop */
+.swiss-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(10, 10, 10, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Surgical vermilion rule reveal */
+.signal-rule {
+  position: relative;
+}
+.signal-rule::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.signal-rule:hover::after,
+.group:hover .signal-rule::after {
+  transform: scaleX(1);
+}
+
+/* Crisp tabular numeral helper */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Crisp custom scrollbars for drawers */

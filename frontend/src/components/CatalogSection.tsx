@@ -76,143 +76,160 @@ export function CatalogSection({ initialProducts }: CatalogSectionProps) {
   }, [category, statusFilter, sort, debouncedQuery, catalogRefreshTick, fetchCatalog, initialProducts.length]);
 
   return (
-    <section id="catalog" className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 lg:py-24">
-      <div className="flex flex-col gap-4 border-b border-[var(--border)] pb-8 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-[var(--ink-muted)]">
+    <section id="catalog" className="w-full bg-[var(--bg)]">
+      <div className="mx-auto max-w-[1440px] sm:border-x sm:border-[var(--ink)]">
+        {/* Hairline index strip */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] bg-white px-4 py-2.5 font-mono text-[10px] tracking-[0.16em] uppercase text-[var(--ink-muted)] sm:px-6">
+          <span>
+            <span className="mr-2 font-semibold text-[var(--ink)]">[04]</span>
             Live Inventory · MongoDB Synced
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-[var(--ink)] sm:text-4xl">
-            Archive &amp; Drop Catalog
-          </h2>
+          </span>
+          <span className="tabular-nums text-[var(--ink)]">{products.length} GARMENTS INDEXED</span>
         </div>
 
-        {/* Search + Sort */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]" />
-            <input
-              type="text"
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search SKU, garment, wash..."
-              className="h-10 w-full border border-[var(--border)] bg-white pl-9 pr-8 font-mono text-[11px] text-[var(--ink)] placeholder:text-neutral-400 focus:border-[var(--ink)] focus:outline-none sm:w-64"
-            />
-            {searchInput && (
-              <button
-                type="button"
-                onClick={() => setSearchInput("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                aria-label="Clear search"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
-
-          <select
-            value={sort}
-            onChange={(e) => setSort(e.target.value as typeof sort)}
-            aria-label="Sort products"
-            className="h-10 cursor-pointer border border-[var(--border)] bg-white px-3 font-mono text-[11px] uppercase text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
-          >
-            <option value="featured">Sort: Featured</option>
-            <option value="price_asc">Price: Low → High</option>
-            <option value="price_desc">Price: High → Low</option>
-            <option value="newest">Newest Added</option>
-          </select>
-        </div>
-      </div>
-
-      {/* Category & Drop Status filter pills */}
-      <div className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-2">
-          {CATEGORIES.map((item) => (
-            <button
-              key={item}
-              type="button"
-              onClick={() => setCategory(item)}
-              className={`cursor-pointer border px-3.5 py-1.5 font-mono text-[10px] tracking-[0.14em] uppercase transition-colors ${
-                category === item
-                  ? "border-[var(--ink)] bg-[var(--ink)] text-white"
-                  : "border-[var(--border)] bg-white text-[var(--ink-muted)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
-              }`}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-4 font-mono text-[10px] tracking-[0.14em] uppercase">
-          {(
-            [
-              { value: "all", label: "All Releases" },
-              { value: "live", label: "Live Drop" },
-              { value: "core", label: "Core Line" },
-              { value: "upcoming", label: "Upcoming" },
-            ] as const
-          ).map((tab) => (
-            <button
-              key={tab.value}
-              type="button"
-              onClick={() => setStatusFilter(tab.value)}
-              className={`cursor-pointer pb-1 transition-colors ${
-                statusFilter === tab.value
-                  ? "border-b border-[var(--ink)] text-[var(--ink)]"
-                  : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Live state */}
-      {error && (
-        <div className="my-8 flex flex-col items-start justify-between gap-4 border border-[var(--signal)]/40 bg-red-50/40 p-6 sm:flex-row sm:items-center">
+        {/* Masthead + Search / Sort */}
+        <div className="flex flex-col gap-6 border-b border-[var(--ink)] px-4 py-10 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:py-14">
           <div>
-            <p className="font-mono text-[11px] font-semibold tracking-[0.14em] uppercase text-[var(--signal)]">
-              Live Data Error
-            </p>
-            <p className="mt-1 text-sm text-[var(--ink)]">{error}</p>
+            <h2 className="font-display text-4xl font-bold leading-[0.9] tracking-[-0.04em] uppercase text-[var(--ink)] sm:text-5xl lg:text-6xl">
+              Archive &amp; Drop Catalog
+            </h2>
           </div>
-          <button
-            type="button"
-            onClick={() => void fetchCatalog()}
-            className="inline-flex cursor-pointer items-center gap-2 border border-[var(--ink)] bg-white px-4 py-2 font-mono text-[11px] uppercase"
-          >
-            <RefreshCw className="h-3.5 w-3.5" />
-            Retry
-          </button>
-        </div>
-      )}
 
-      {!error && products.length === 0 && !loading && (
-        <div className="my-12 border border-[var(--border)] bg-white p-12 text-center">
-          <p className="font-display text-lg text-[var(--ink)]">No garments matched your filters.</p>
-          <button
-            type="button"
-            onClick={() => {
-              setCategory("All");
-              setStatusFilter("all");
-              setSearchInput("");
-            }}
-            className="mt-4 cursor-pointer border border-[var(--ink)] px-5 py-2.5 font-mono text-[10px] tracking-[0.14em] uppercase"
-          >
-            Reset Filters
-          </button>
-        </div>
-      )}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-stretch">
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]" />
+              <input
+                type="text"
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                placeholder="Search SKU, garment, wash..."
+                className="h-10 w-full rounded-none border border-[var(--ink)] bg-white pl-9 pr-8 font-mono text-[11px] text-[var(--ink)] placeholder:text-neutral-400 focus:border-[var(--signal)] focus:outline-none sm:w-64"
+              />
+              {searchInput && (
+                <button
+                  type="button"
+                  onClick={() => setSearchInput("")}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  aria-label="Clear search"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
 
-      <div
-        className={`grid grid-cols-1 gap-x-6 gap-y-10 transition-opacity sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${
-          loading ? "opacity-55" : "opacity-100"
-        }`}
-      >
-        {products.map((product) => (
-          <ProductCard key={product._id} product={product} />
-        ))}
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value as typeof sort)}
+              aria-label="Sort products"
+              className="h-10 cursor-pointer rounded-none border border-[var(--ink)] bg-white px-3 font-mono text-[11px] font-medium uppercase text-[var(--ink)] focus:border-[var(--signal)] focus:outline-none"
+            >
+              <option value="featured">Sort: Featured</option>
+              <option value="price_asc">Price: Low → High</option>
+              <option value="price_desc">Price: High → Low</option>
+              <option value="newest">Newest Added</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Flush segmented filter toolbar */}
+        <div className="flex flex-col divide-y divide-[var(--border)] border-b border-[var(--ink)] bg-white lg:flex-row lg:items-stretch lg:justify-between lg:divide-y-0">
+          <div className="flex flex-wrap divide-x divide-[var(--border)]">
+            {CATEGORIES.map((item) => (
+              <button
+                key={item}
+                type="button"
+                onClick={() => setCategory(item)}
+                className={`cursor-pointer px-4 py-3 font-mono text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors ${
+                  category === item
+                    ? "bg-[var(--ink)] text-white"
+                    : "bg-white text-[var(--ink-muted)] hover:bg-[var(--surface)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-stretch divide-x divide-[var(--border)] font-mono text-[10px] tracking-[0.14em] uppercase lg:border-l lg:border-[var(--border)]">
+            {(
+              [
+                { value: "all", label: "All" },
+                { value: "live", label: "Live Drop" },
+                { value: "core", label: "Core Line" },
+                { value: "upcoming", label: "Upcoming" },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.value}
+                type="button"
+                onClick={() => setStatusFilter(tab.value)}
+                className={`relative cursor-pointer px-4 py-3 font-medium transition-colors ${
+                  statusFilter === tab.value
+                    ? "bg-[var(--bg)] font-semibold text-[var(--ink)]"
+                    : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {tab.label}
+                {statusFilter === tab.value && (
+                  <span className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--signal)]" />
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Live error / empty states */}
+        {error && (
+          <div className="flex flex-col items-start justify-between gap-4 border-b border-[var(--signal)] bg-red-50/40 p-6 sm:flex-row sm:items-center sm:px-6">
+            <div>
+              <p className="font-mono text-[11px] font-semibold tracking-[0.14em] uppercase text-[var(--signal)]">
+                [ERR] Live Data Error
+              </p>
+              <p className="mt-1 text-sm text-[var(--ink)]">{error}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => void fetchCatalog()}
+              className="inline-flex cursor-pointer items-center gap-2 border border-[var(--ink)] bg-white px-4 py-2 font-mono text-[11px] font-semibold uppercase hover:bg-[var(--ink)] hover:text-white"
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+              Retry
+            </button>
+          </div>
+        )}
+
+        {!error && products.length === 0 && !loading && (
+          <div className="border-b border-[var(--border)] bg-white px-6 py-16 text-center">
+            <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-[var(--ink-muted)]">
+              [00] EMPTY INDEX
+            </p>
+            <p className="mt-2 font-display text-xl font-semibold text-[var(--ink)]">
+              No garments matched your filters.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setCategory("All");
+                setStatusFilter("all");
+                setSearchInput("");
+              }}
+              className="mt-6 cursor-pointer border border-[var(--ink)] bg-[var(--ink)] px-6 py-3 font-mono text-[10px] font-semibold tracking-[0.16em] uppercase text-white transition-colors hover:border-[var(--signal)] hover:bg-[var(--signal)]"
+            >
+              Reset Filters
+            </button>
+          </div>
+        )}
+
+        {/* Flush 1px hairline Swiss catalog matrix */}
+        <div
+          className={`grid grid-cols-1 gap-px bg-[var(--border)] transition-opacity sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${
+            loading ? "opacity-55" : "opacity-100"
+          }`}
+        >
+          {products.map((product, idx) => (
+            <ProductCard key={product._id} product={product} index={idx} />
+          ))}
+        </div>
       </div>
     </section>
   );

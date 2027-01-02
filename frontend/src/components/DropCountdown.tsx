@@ -34,17 +34,20 @@ export function DropCountdown({ drop, compact = false }: DropCountdownProps) {
 
   if (compact) {
     return (
-      <div className="inline-flex items-center gap-3 border border-[var(--border)] bg-white/95 px-3 py-2 font-mono text-[11px] tabular-nums backdrop-blur-sm">
-        <span className="flex items-center gap-1.5 text-[10px] font-medium tracking-[0.14em] uppercase text-[var(--ink)]">
+      <div className="inline-flex items-stretch divide-x divide-[var(--ink)] border border-[var(--ink)] bg-white font-mono text-[11px] tabular-nums">
+        <span className="flex items-center gap-2 bg-[var(--ink)] px-3 py-2 text-[9px] font-semibold tracking-[0.18em] uppercase text-white">
           <span
-            className={`inline-block h-1.5 w-1.5 rounded-full ${
-              isUpcoming ? "bg-neutral-500" : "live-dot bg-[var(--signal)]"
+            className={`inline-block h-1.5 w-1.5 rounded-none ${
+              isUpcoming ? "bg-neutral-400" : "live-dot bg-[var(--signal)]"
             }`}
           />
-          {isUpcoming ? "Drops in" : "Closes in"}
+          {isUpcoming ? "Opens" : "Closes"}
         </span>
-        <span className="font-semibold text-[var(--ink)]">
-          {parts.days}d : {parts.hours}h : {parts.minutes}m : {parts.seconds}s
+        <span className="flex items-center px-3 py-2 text-[11px] font-bold tracking-[0.06em] text-[var(--ink)]">
+          {parts.days}D : {parts.hours}H : {parts.minutes}M :{" "}
+          <span className={isUpcoming ? "text-[var(--ink)]" : "text-[var(--signal)]"}>
+            {parts.seconds}S
+          </span>
         </span>
       </div>
     );
@@ -53,44 +56,62 @@ export function DropCountdown({ drop, compact = false }: DropCountdownProps) {
   return (
     <section
       id="drop-timer"
-      className="border-y border-[var(--border)] bg-white"
+      className="w-full border-b border-[var(--ink)] bg-white"
       aria-label="Live Drop Countdown"
     >
-      <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-8 lg:py-16">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+      <div className="mx-auto max-w-[1440px] sm:border-x sm:border-[var(--ink)]">
+        {/* Hairline section index strip */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] px-4 py-2.5 font-mono text-[10px] tracking-[0.16em] uppercase text-[var(--ink-muted)] sm:px-6">
+          <span className="flex items-center gap-2.5">
+            <span className="font-semibold text-[var(--ink)]">[01]</span>
+            {isUpcoming ? (
+              <span className="inline-flex items-center gap-1.5 text-[var(--ink)]">
+                <Lock className="h-3 w-3" />
+                Upcoming Release · {drop.code}
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 text-[var(--ink)]">
+                <span className="live-dot inline-block h-1.5 w-1.5 rounded-none bg-[var(--signal)]" />
+                Live Drop Window · {drop.code}
+              </span>
+            )}
+          </span>
+          <span className="tabular-nums">SERVER-SYNCED CLOCK · {drop.waitlistCount} ALERTS ACTIVE</span>
+        </div>
+
+        <div className="grid divide-y divide-[var(--ink)] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
           {/* Left copy */}
-          <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[10px] tracking-[0.16em] uppercase">
-              {isUpcoming ? (
-                <>
-                  <Lock className="h-3 w-3 text-[var(--ink)]" />
-                  <span>Upcoming Release · {drop.code}</span>
-                </>
-              ) : (
-                <>
-                  <span className="live-dot inline-block h-1.5 w-1.5 rounded-full bg-[var(--signal)]" />
-                  <span className="text-[var(--ink)]">Live Drop Window · {drop.code}</span>
-                </>
-              )}
+          <div className="flex flex-col justify-between px-4 py-10 sm:px-6 lg:col-span-5 lg:py-12">
+            <div>
+              <h2 className="font-display text-3xl font-bold leading-[0.95] tracking-[-0.04em] uppercase text-[var(--ink)] sm:text-4xl">
+                {drop.name}
+              </h2>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--ink-muted)]">
+                {drop.description}
+              </p>
             </div>
 
-            <h2 className="mt-5 font-display text-3xl font-semibold tracking-[-0.03em] text-[var(--ink)] sm:text-4xl">
-              {drop.name}
-            </h2>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-[var(--ink-muted)]">
-              {drop.description}
-            </p>
-
-            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase text-[var(--ink-muted)]">
-              <span>{isUpcoming ? "Opens" : "Ends"}: {formatDateTimeShort(targetIso)}</span>
-              <span>Pieces: {drop.productCount}</span>
-              <span>Server-Synced Clock</span>
+            <div className="mt-8 grid grid-cols-2 divide-x divide-[var(--border)] border border-[var(--border)] bg-[var(--bg)] font-mono text-[10px] uppercase">
+              <div className="px-3 py-2.5">
+                <span className="block tracking-[0.14em] text-[var(--ink-muted)]">
+                  {isUpcoming ? "Window Opens" : "Window Closes"}
+                </span>
+                <span className="mt-1 block font-semibold text-[var(--ink)] tabular-nums">
+                  {formatDateTimeShort(targetIso)}
+                </span>
+              </div>
+              <div className="px-3 py-2.5">
+                <span className="block tracking-[0.14em] text-[var(--ink-muted)]">Pieces in Run</span>
+                <span className="mt-1 block font-semibold text-[var(--ink)] tabular-nums">
+                  {drop.productCount} SKUS
+                </span>
+              </div>
             </div>
           </div>
 
-          {/* Center countdown tiles */}
-          <div className="lg:col-span-5">
-            <p className="mb-3 font-mono text-[10px] tracking-[0.18em] uppercase text-[var(--ink-muted)]">
+          {/* Center Braun-style countdown instrument */}
+          <div className="flex flex-col justify-center px-4 py-10 sm:px-6 lg:col-span-5 lg:py-12">
+            <p className="mb-3 font-mono text-[10px] font-medium tracking-[0.18em] uppercase text-[var(--ink-muted)]">
               {parts.expired && !isUpcoming
                 ? "Window Closed — Archive Allocation"
                 : isUpcoming
@@ -107,12 +128,12 @@ export function DropCountdown({ drop, compact = false }: DropCountdownProps) {
               ].map((unit, idx) => (
                 <div
                   key={unit.label}
-                  className={`flex flex-col items-center justify-center py-5 sm:py-6 ${
+                  className={`flex flex-col items-center justify-center py-6 sm:py-7 ${
                     idx < 3 ? "border-r border-neutral-800" : ""
                   }`}
                 >
                   <span
-                    className={`font-mono text-2xl font-semibold tabular-nums sm:text-4xl ${
+                    className={`font-mono text-2xl font-bold leading-none tabular-nums sm:text-4xl ${
                       unit.label === "Sec" && !isUpcoming && !parts.expired
                         ? "text-[var(--signal)]"
                         : "text-white"
@@ -120,45 +141,53 @@ export function DropCountdown({ drop, compact = false }: DropCountdownProps) {
                   >
                     {unit.value}
                   </span>
-                  <span className="mt-1 font-mono text-[9px] tracking-[0.18em] uppercase text-neutral-400">
+                  <span className="mt-2 font-mono text-[9px] tracking-[0.2em] uppercase text-neutral-500">
                     {unit.label}
                   </span>
                 </div>
               ))}
             </div>
 
-            {/* Live allocation bar pulled directly from MongoDB */}
-            <div className="mt-5">
-              <div className="flex items-center justify-between font-mono text-[11px] uppercase">
-                <span className="flex items-center gap-1.5 text-[var(--ink)]">
+            {/* Live allocation bar */}
+            <div className="mt-6">
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em]">
+                <span className="flex items-center gap-1.5 font-semibold text-[var(--ink)]">
                   <Flame className="h-3.5 w-3.5 text-[var(--signal)]" />
                   <span className="tabular-nums">
-                    {remaining} / {initialStock} units remaining
+                    {remaining} / {initialStock} UNITS LEFT
                   </span>
                 </span>
-                <span className="text-[var(--ink-muted)] tabular-nums">{claimedPct}% claimed</span>
+                <span className="font-semibold text-[var(--signal)] tabular-nums">
+                  {claimedPct}% CLAIMED
+                </span>
               </div>
-              <div className="mt-2 h-1.5 w-full bg-[var(--surface-strong)]">
+              <div className="relative mt-2 h-2 w-full bg-[var(--surface-strong)]">
                 <div
-                  className="h-full bg-[var(--ink)] transition-all duration-700"
+                  className="relative h-full bg-[var(--ink)] transition-all duration-700"
                   style={{ width: `${claimedPct}%` }}
-                />
+                >
+                  <span className="absolute right-0 top-0 h-full w-1 bg-[var(--signal)]" />
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Right action */}
-          <div className="flex flex-col gap-3 lg:col-span-2 lg:items-end">
+          {/* Right action column */}
+          <div className="flex flex-col justify-between bg-[var(--bg)] px-4 py-8 sm:px-6 lg:col-span-2 lg:py-12">
+            <div className="font-mono text-[10px] tracking-[0.16em] uppercase text-[var(--ink-muted)]">
+              <span className="block">Status</span>
+              <span className="mt-1 block font-bold text-[var(--ink)]">
+                {isUpcoming ? "LOCKED" : "LIVE NOW"}
+              </span>
+            </div>
+
             <Link
               href={isUpcoming ? "#waitlist" : "#catalog"}
-              className="inline-flex w-full items-center justify-center gap-2 border border-[var(--ink)] bg-[var(--ink)] px-5 py-3.5 font-mono text-[11px] font-medium tracking-[0.12em] uppercase text-white transition-colors hover:bg-neutral-800 lg:w-auto"
+              className="group mt-6 inline-flex w-full items-center justify-center gap-2 border border-[var(--ink)] bg-[var(--ink)] px-4 py-4 font-mono text-[11px] font-semibold tracking-[0.14em] uppercase text-white transition-colors hover:border-[var(--signal)] hover:bg-[var(--signal)] lg:mt-0"
             >
-              <span>{isUpcoming ? "Join Waitlist" : "Shop Drop"}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <span>{isUpcoming ? "Join List" : "Shop Drop"}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
-            <span className="font-mono text-[10px] tracking-[0.1em] uppercase text-[var(--ink-muted)]">
-              {drop.waitlistCount} alerts active
-            </span>
           </div>
         </div>
       </div>
