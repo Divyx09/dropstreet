@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { Router } from "express";
+import { Router, type RequestHandler } from "express";
 import rateLimit from "express-rate-limit";
 import { z } from "zod";
 import { Cart } from "../models/Cart.js";
@@ -12,7 +12,13 @@ import { buildCartSummary } from "../utils/pricing.js";
 
 const router = Router();
 
-const orderLimiter = rateLimit({
+const rateLimitFn = (
+  typeof rateLimit === "function"
+    ? rateLimit
+    : (rateLimit as unknown as { default: (opts?: Record<string, unknown>) => RequestHandler }).default
+) as (opts?: Record<string, unknown>) => RequestHandler;
+
+const orderLimiter = rateLimitFn({
   windowMs: 15 * 60 * 1000,
   max: 25,
   standardHeaders: true,

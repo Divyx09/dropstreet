@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, type RequestHandler } from "express";
 import rateLimit from "express-rate-limit";
 import { z } from "zod";
 import { Drop } from "../models/Drop.js";
@@ -7,7 +7,13 @@ import { HttpError } from "../utils/httpError.js";
 
 const router = Router();
 
-const waitlistLimiter = rateLimit({
+const rateLimitFn = (
+  typeof rateLimit === "function"
+    ? rateLimit
+    : (rateLimit as unknown as { default: (opts?: Record<string, unknown>) => RequestHandler }).default
+) as (opts?: Record<string, unknown>) => RequestHandler;
+
+const waitlistLimiter = rateLimitFn({
   windowMs: 15 * 60 * 1000,
   max: 20,
   standardHeaders: true,
