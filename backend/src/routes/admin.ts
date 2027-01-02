@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, type RequestHandler } from "express";
 import rateLimit from "express-rate-limit";
 import { z } from "zod";
 import {
@@ -18,8 +18,8 @@ const router = Router();
 const rateLimitFn = (
   typeof rateLimit === "function"
     ? rateLimit
-    : (rateLimit as unknown as { default: typeof rateLimit }).default
-) as typeof rateLimit;
+    : (rateLimit as unknown as { default: (opts?: Record<string, unknown>) => RequestHandler }).default
+) as (opts?: Record<string, unknown>) => RequestHandler;
 
 const loginLimiter = rateLimitFn({
   windowMs: 15 * 60 * 1000,
