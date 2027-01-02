@@ -15,7 +15,13 @@ import { HttpError } from "../utils/httpError.js";
 
 const router = Router();
 
-const loginLimiter = rateLimit({
+const rateLimitFn = (
+  typeof rateLimit === "function"
+    ? rateLimit
+    : (rateLimit as unknown as { default: typeof rateLimit }).default
+) as typeof rateLimit;
+
+const loginLimiter = rateLimitFn({
   windowMs: 15 * 60 * 1000,
   max: 15,
   standardHeaders: true,
